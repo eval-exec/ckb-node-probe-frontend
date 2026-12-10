@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:cf": "NEXT_PUBLIC_BASE_PATH=/ckb-global-map NEXT_PUBLIC_API_BASE=https://api-ckb-global-maps.execkb.com next build && node scripts/package-export.mjs",
     "start": "next start",
     "lint": "next lint"
   },
