@@ -8,6 +8,7 @@ import Icon from './icon.png';
 import styles from './index.module.scss';
 import popoverStyles from '../../../styles/popover.module.scss'
 import Link from 'next/link'
+import { BASE_PATH } from '@/config';
 
 const Header: React.FC = () => {
   const { type, setType } = useStateContext();
@@ -47,7 +48,7 @@ const Header: React.FC = () => {
               <div className={popoverStyles.markdownHLine}></div>
               <div className={popoverStyles.markdownContentContainer}>
                 <div className={popoverStyles.tipsHeader}>
-                  <img alt="explain-icon" src="./explain.png"/>
+                  <img alt="explain-icon" src={`${BASE_PATH}/explain.png`}/>
                   Types of CKB Nodes
                 </div>
                 <div className={popoverStyles.markdownText}>

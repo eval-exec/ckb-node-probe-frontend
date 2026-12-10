@@ -3,6 +3,7 @@ import { QuestionCircleFilled } from '@ant-design/icons';
 // import CountUp from 'react-countup';
 import styles from './index.module.scss';
 import popoverStyles from "@/styles/popover.module.scss";
+import { BASE_PATH } from "@/config";
 interface OnlineNodeProps {
   nodes: number;
 }
@@ -20,7 +21,7 @@ const OnlineNode: React.FC<OnlineNodeProps> = ({ nodes }) => {
                   <div className={popoverStyles.markdownHLine}></div>
                   <div className={popoverStyles.markdownContentContainer}>
                       <div className={popoverStyles.tipsHeader}>
-                          <img src="./explain.png" alt="explain-icon"/>
+                          <img src={`${BASE_PATH}/explain.png`} alt="explain-icon"/>
                           Network Probing for Connectable Full Nodes
                       </div>
                       <div className={popoverStyles.markdownText}>

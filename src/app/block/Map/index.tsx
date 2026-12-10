@@ -8,6 +8,7 @@ import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation';
 import {Skeleton} from "antd";
 import Image from "next/image";
+import { API_BASE, BASE_PATH } from "@/config";
 interface MapProps {
   data: Data[]
 }
@@ -71,8 +72,7 @@ const Map: React.FC<MapProps> = ({ data }) => {
     const getInMap = async(nodeId?: string) => {
         setPendingStatus(true)
         const searchNodeId = nodeId || inputValue;
-        const url = location.hostname === 'localhost' ? 'nodes-dev.ckbapp.dev' : 'nodes.ckb.dev';
-        const response = await fetch(`//api-${url}/peer_status?peer_id=${searchNodeId}`, {
+        const response = await fetch(`${API_BASE}/peer_status?peer_id=${searchNodeId}`, {
             cache: 'no-cache'  // Prevent caching issues
         });
         const nodeInMap = await response.json()
@@ -107,10 +107,10 @@ const Map: React.FC<MapProps> = ({ data }) => {
             case 0:
                 return (
                     <div className={styles.popup}>
-                        <Image width={20} height={26} src={'/lightOpen.svg'} alt={'light-open'} />
+                        <Image width={20} height={26} src={`${BASE_PATH}/lightOpen.svg`} alt={'light-open'} />
                         <span>&nbsp;<br />Your node is connectable and visible on the network！<br /> Map location is approximated based on IP address :) <br /> &nbsp;
                         </span>
-                        <Image width={18} height={18} src={'/close.svg'} alt={'light-open'} onClick={() => {
+                        <Image width={18} height={18} src={`${BASE_PATH}/close.svg`} alt={'light-open'} onClick={() => {
                             setErrorType(-1);
                             // Clear search params when closing popup
                             window.history.pushState(null, '', window.location.pathname);
@@ -120,9 +120,9 @@ const Map: React.FC<MapProps> = ({ data }) => {
             case 1:
                 return (
                     <div className={styles.popup}>
-                        <Image width={20} height={26} src={'/lightClose.svg'} alt={'light-close'} />
+                        <Image width={20} height={26} src={`${BASE_PATH}/lightClose.svg`} alt={'light-close'} />
                         <span>Your node isn&apos;t currently visible,<Link href="/getConnectedInstruction">let&apos;s connect!</Link></span>
-                        <Image width={18} height={18} src={'/close.svg'} alt={'light-open'} onClick={() => {
+                        <Image width={18} height={18} src={`${BASE_PATH}/close.svg`} alt={'light-open'} onClick={() => {
                             setErrorType(-1);
                             // Clear search params when closing popup
                             window.history.pushState(null, '', window.location.pathname);
@@ -134,9 +134,9 @@ const Map: React.FC<MapProps> = ({ data }) => {
                     <div className={styles.popup}>
                         <div className={styles.nodeIdInfo}>
                             <span>Node ID: <span>{nodeId}</span></span>
-                            <Image width={20} height={26} src={'/copy.svg'} alt={'light-open'} onClick={() => copyNodeIdToClipboard()} />
+                            <Image width={20} height={26} src={`${BASE_PATH}/copy.svg`} alt={'light-open'} onClick={() => copyNodeIdToClipboard()} />
                         </div>
-                        <Image width={18} height={18} src={'/close.svg'} alt={'light-open'} onClick={() => {
+                        <Image width={18} height={18} src={`${BASE_PATH}/close.svg`} alt={'light-open'} onClick={() => {
                             setErrorType(-1);
                             // Clear search params when closing popup
                             window.history.pushState(null, '', window.location.pathname);
@@ -154,7 +154,7 @@ const Map: React.FC<MapProps> = ({ data }) => {
                                 If the issue persists, <Link href="/findNode"> Check out other ways to find your Node ID.</Link>
                             </div>
                         </div>
-                        <Image width={18} height={18} src={'/close.svg'} alt={'light-open'} onClick={() => {
+                        <Image width={18} height={18} src={`${BASE_PATH}/close.svg`} alt={'light-open'} onClick={() => {
                             setErrorType(-1);
                             // Clear search params when closing popup
                             window.history.pushState(null, '', window.location.pathname);
@@ -200,7 +200,7 @@ const Map: React.FC<MapProps> = ({ data }) => {
                     className={styles.inputSearchNodeID}
                 >
                     <div onClick={() => getInMap()}>
-                        <Image src={'/search.svg'} alt={'search'} width={44} height={44} />
+                        <Image src={`${BASE_PATH}/search.svg`} alt={'search'} width={44} height={44} />
                     </div>
                     <input
                         placeholder={'enter Node ID to check visibility'}

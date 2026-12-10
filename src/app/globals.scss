@@ -1,6 +1,8 @@
+$base-path: '/ckb-global-map';
+
 @font-face {
   font-family: 'Cascadia Mono';
-  src: url("/woff2/CascadiaMono.woff2") format('woff2');
+  src: url("#{$base-path}/woff2/CascadiaMono.woff2") format('woff2');
 }
 
 *{
@@ -105,7 +107,7 @@ body {
 }
 
 .fullscreen-icon{
-  background-image: url('/fullscreen.svg') !important;
+  background-image: url('#{$base-path}/fullscreen.svg') !important;
 }
 
 strong {
@@ -128,11 +130,11 @@ h4 {
 }
 
 .lock-icon{
-  background-image: url('/lock.svg') !important;
+  background-image: url('#{$base-path}/lock.svg') !important;
 }
 
 .unlock-icon{
-  background-image: url('/unlock.svg') !important;
+  background-image: url('#{$base-path}/unlock.svg') !important;
   background-size: 26px 52px;
 }
 

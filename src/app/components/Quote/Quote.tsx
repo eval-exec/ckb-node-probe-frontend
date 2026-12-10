@@ -3,6 +3,7 @@ import styles from './index.module.scss';
 import {Typography} from "antd";
 import {useEffect, useState} from "react";
 import {renderMapGraph} from "@/app/block/Map/util";
+import { BASE_PATH } from "@/config";
 
 const { Link } = Typography
 
@@ -14,7 +15,7 @@ const Quote: React.FC = () => {
     useEffect(() => {
         const index = Math.floor(Math.random() * quotes.length);
         setText(quotes[index]);
-        setAvatarImg(`./${Math.ceil(Math.random() * 4)}.png`)
+        setAvatarImg(`${BASE_PATH}/${Math.ceil(Math.random() * 4)}.png`)
     }, []);
 
     return (
